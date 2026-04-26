@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --card-bg: rgba(255, 255, 255, 0.12); }
+        body, html {
+            margin: 0; padding: 0; font-family: 'Inter', sans-serif;
+            background: #0b0b0b url('https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=1000&q=80') no-repeat center center fixed;
+            background-size: cover; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        body::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 0; }
+        .card {
+            position: relative; z-index: 1; background: var(--card-bg); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 25px; padding: 30px;
+            width: 85%; max-width: 380px; text-align: center; color: white; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .stiker { width: 110px; height: 110px; margin-bottom: 15px; transition: all 0.3s ease; }
+        h2 { font-size: 1.2rem; margin-bottom: 10px; letter-spacing: 1px; }
+        #textDisplay { font-size: 0.95rem; opacity: 0.95; line-height: 1.6; white-space: pre-line; text-align: center; margin: 20px 0; }
+        button { 
+            padding: 12px 35px; border-radius: 50px; border: none; cursor: pointer; 
+            font-weight: 600; background: #fff; color: #000; transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div id="musicContainer" style="display:none">
+        <iframe id="youtubeAudio" width="1" height="1" 
+            src="https://www.youtube.com/embed/05MOHlyIaXQ?enablejsapi=1" 
+            frameborder="0" allow="autoplay">
+        </iframe>
+    </div>
+
+    <div class="card">
+        <img id="imageDisplay" src="https://feeldreams.github.io/pandaputih.gif" class="stiker">
+        <h2 id="titleDisplay">Malam Minggu, 26 💌</h2> 
+        <p id="textDisplay">Hai! Aku ada pesan buat kamu.. <br> Klik tombol di bawah ya! ✨</p>
+        <button id="mainBtn" onclick="logikaKlik()">Klik di sini ✨</button>
+    </div>
+
+    <script>
+        let klikCount = 0;
+        const textDisplay = document.getElementById('textDisplay');
+        const imageDisplay = document.getElementById('imageDisplay');
+        const mainBtn = document.getElementById('mainBtn');
+
+        async function logikaKlik() {
+            klikCount++;
+
+            if (klikCount === 1) {
+                // Play Musik di klik pertama
+                const iframe = document.getElementById('youtubeAudio');
+                iframe.src += "&autoplay=1";
+                
+                imageDisplay.src = "https://feeldreams.github.io/mikir.gif";
+                textDisplay.innerHTML = "Eits, jangan buru-buru.. <br> Klik lagi coba! 👀";
+                mainBtn.innerHTML = "Klik Lagi ✌️";
+                
+            } else if (klikCount === 2) {
+                imageDisplay.src = "https://feeldreams.github.io/cilukba.gif";
+                textDisplay.innerHTML = "Sekali lagi deh.. <br> Janji ini yang terakhir! 🤭";
+                mainBtn.innerHTML = "Terakhir ✨";
+
+            } else if (klikCount === 3) {
+                // Masuk ke Inti Pesan
+                mainBtn.style.display = "none";
+                mulaiPesanInti();
+            }
+        }
+
+        async function mulaiPesanInti() {
+            // --- TAB TEKS 1 (Pesan Semangat) ---
+            imageDisplay.src = "https://feeldreams.github.io/pandabelajar.gif";
+            textDisplay.innerHTML = `Hai kamu 🫶  
+            Jangan lupa ya… kamu itu hebat 💫  
+            
+            Walaupun hari ini susah, pusing, atau males belajar  
+            Percaya deh, semua usaha kamu bakal kebayar nanti 🥹✨  
+            
+            Istirahat boleh, nyerah jangan ❌  
+            Pelan-pelan aja, aku yakin kamu bisa 💪`;
+            
+            mulaiEfek(); // Efek bintang jatuh
+
+            // Tunggu 5 detik
+            await new Promise(r => setTimeout(r, 5000));
+
+            // --- TAB TEKS 2 (Pesan Candaan) ---
+            imageDisplay.src = "https://feeldreams.github.io/ngumpet.gif";
+            textDisplay.innerHTML = `<b>SEMANGAT BELAJARNYA YA! 📚❤️</b>
+            
+            Awok-awok tetap semangat! 🤣
+            Minal aidin wal faizin, mohon maaf lahir dan batin ya. 🙏
+            
+            Jika ada salah, mohon dimaafin...
+            Kalau ada duit, tolong dikasihin! 💸🏃💨`;
+            
+            // Bonus: Ganti background jadi lebih ceria di akhir
+            document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1499195333224-3ce974eecfb4?auto=format&fit=crop&w=1000&q=80')";
+        }
+
+        function mulaiEfek() {
+            setInterval(() => {
+                const star = document.createElement("div");
+                star.innerHTML = (Math.random() > 0.5) ? "✨" : "❤️"; // Campuran bintang dan hati
+                star.style.position = "fixed";
+                star.style.left = Math.random() * 100 + "vw";
+                star.style.top = "-5vh";
+                star.style.color = "white";
+                star.style.fontSize = Math.random() * 20 + 10 + "px";
+                star.style.transition = "transform 4s linear";
+                star.style.zIndex = "0";
+                document.body.appendChild(star);
+                
+                setTimeout(() => { star.style.transform = "translateY(110vh)"; }, 100);
+                setTimeout(() => star.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
